@@ -94,7 +94,7 @@ export const PROVIDERS: ProviderDef[] = [
     id: "gemini",
     kind: "llm",
     label: "Google Gemini",
-    modelLabel: "Gemini 2.0 Flash",
+    modelLabel: "Gemini 3.8 Flash",
     credential: { field: "llmApiKey", type: "apiKey", envVar: "GOOGLE_API_KEY", placeholder: "AIza..." },
     test: (key) =>
       getWithHeaders("https://generativelanguage.googleapis.com/v1beta/models", { "x-goog-api-key": key }, "Google Gemini"),

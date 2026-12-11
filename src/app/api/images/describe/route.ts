@@ -90,7 +90,7 @@ async function describeWithOpenAI(imageUrl: string, apiKey: string, model: strin
 async function describeWithGemini(imageUrl: string, apiKey: string, model: string): Promise<string> {
   const { GoogleGenerativeAI } = await import("@google/generative-ai");
   const genAI = new GoogleGenerativeAI(apiKey);
-  const geminiModel = genAI.getGenerativeModel({ model: model || "gemini-2.0-flash" });
+  const geminiModel = genAI.getGenerativeModel({ model: model || "gemini-3.8-flash" });
 
   const parsed = parseDataUrl(imageUrl);
   if (!parsed) throw new Error("Gemini vision requires a base64 image (data URL)");

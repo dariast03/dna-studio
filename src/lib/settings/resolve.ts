@@ -143,7 +143,7 @@ export async function resolveSettings(): Promise<ResolvedSettings> {
         llmModel = process.env.ANTHROPIC_MODEL || "claude-sonnet-4-20250514";
         break;
       case "gemini":
-        llmModel = process.env.GEMINI_MODEL || "gemini-2.0-flash";
+        llmModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
         break;
       case "ollama":
         llmModel = process.env.OLLAMA_MODEL || "llama3.1";

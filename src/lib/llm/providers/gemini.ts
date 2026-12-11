@@ -13,7 +13,7 @@ export class GeminiProvider implements LLMProvider {
 
   constructor(apiKey?: string, model?: string) {
     this.genAI = new GoogleGenerativeAI(apiKey || process.env.GOOGLE_API_KEY || "");
-    this.model = model || process.env.GEMINI_MODEL || "gemini-2.0-flash";
+    this.model = model || process.env.GEMINI_MODEL || "gemini-3.8-flash";
   }
 
   async generate(

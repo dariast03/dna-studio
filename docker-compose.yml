@@ -3,12 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
+    expose:
+      - "3000"
+    shm_size: "1gb"
     environment:
-      DATABASE_URL: postgresql://dnastudio:dnastudio@db:5432/dnastudio
+      DATABASE_URL: postgresql://dnastudio:${DB_PASSWORD:-dnastudio}@db:5432/dnastudio
       REDIS_URL: redis://redis:6379
-      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-change-me-in-production}
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -35,13 +36,16 @@ services:
       redis:
         condition: service_started
     restart: unless-stopped
+    networks:
+      - default
+      - dokploy-network
 
   worker:
     build:
       context: .
       dockerfile: Dockerfile.worker
     environment:
-      DATABASE_URL: postgresql://dnastudio:dnastudio@db:5432/dnastudio
+      DATABASE_URL: postgresql://dnastudio:${DB_PASSWORD:-dnastudio}@db:5432/dnastudio
       REDIS_URL: redis://redis:6379
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -57,12 +61,10 @@ services:
 
   db:
     image: postgres:16-alpine
-    ports:
-      - "5432:5432"
     environment:
       POSTGRES_DB: dnastudio
       POSTGRES_USER: dnastudio
-      POSTGRES_PASSWORD: dnastudio
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-dnastudio}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -82,3 +84,7 @@ services:
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  dokploy-network:
+    external: true
